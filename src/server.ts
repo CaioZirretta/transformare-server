@@ -5,14 +5,12 @@ import { NodemailerMailAdapter } from "./adapter/NodeMailAdapter";
 
 const server = express();
 
-server.use(cors());
+server.use(cors({ origin: process.env.API_URL}));
 server.use(json());
 
 const port = 3000 || process.env.PORT;
 
 server.post('/', async (req: Request, res: Response) => {
-    console.log("Recieved request in route '/' method GET\nbody:" + req.body);
-
     const nodemailerMailAdapter = new NodemailerMailAdapter();
     const submitFormService = new SubmitFormService(nodemailerMailAdapter);
 
