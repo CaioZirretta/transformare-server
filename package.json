@@ -7,7 +7,7 @@
     "node": "14.x"
   },
   "scripts": {
-    "start": "ts-node-dev ./src/server.ts"
+    "build": "ts-node-dev ./src/server.ts"
   },
   "repository": {
     "type": "git",
