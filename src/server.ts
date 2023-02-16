@@ -10,6 +10,10 @@ server.use(json());
 
 const port = process.env.PORT || 3000;
 
+server.get("/", async( req:Request, res:Response ) => {
+    return res.status(200).send("Transformare server")
+})
+
 server.post('/', async (req: Request, res: Response) => {
     const nodemailerMailAdapter = new NodemailerMailAdapter();
     const submitFormService = new SubmitFormService(nodemailerMailAdapter);
