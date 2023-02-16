@@ -5,7 +5,7 @@ import { NodemailerMailAdapter } from "./adapter/NodeMailAdapter";
 
 const server = express();
 
-server.use(cors());
+server.use(cors({ origin: process.env.FRONT_URL }));
 server.use(json());
 
 const port = process.env.PORT || 3000;
