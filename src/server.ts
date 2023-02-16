@@ -5,7 +5,7 @@ import { NodemailerMailAdapter } from "./adapter/NodeMailAdapter";
 
 const server = express();
 
-server.use(cors({ origin: process.env.FRONT_URL }));
+server.use(cors());
 server.use(json());
 
 const port = process.env.PORT || 3000;
@@ -17,6 +17,8 @@ server.get("/", async (req: Request, res: Response) => {
 server.post('/', async (req: Request, res: Response) => {
     const nodemailerMailAdapter = new NodemailerMailAdapter();
     const submitFormService = new SubmitFormService(nodemailerMailAdapter);
+
+    if(Object.keys(req.body).length === 0) return res.status(418);
 
     try {
         await submitFormService.execute(req.body);
