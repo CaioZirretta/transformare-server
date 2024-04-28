@@ -17,7 +17,7 @@ export class SubmitFormService {
         await this.mailAdapter.sendMail({
             subject: "Novo contato",
             body: [
-                `<div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 16; font-size: larger;">`,
+                `<div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 16px; font-size: larger;">`,
                 `<h1 style="font-weight: 500">Novo contato recebido!</h1>`,
                 `<ul style="list-style: none; padding-left: 0;">`,
                 `<li><strong>Nome:</strong> ${request.name} ${request.lastName}</li>`,
